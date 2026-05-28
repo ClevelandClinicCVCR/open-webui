@@ -18,7 +18,7 @@ Passionate about open-source AI? [Join our team →](https://careers.openwebui.c
 
 ![Open WebUI Demo](./demo.png)
 
-> [!TIP]  
+> [!TIP]
 > **Looking for an [Enterprise Plan](https://docs.openwebui.com/enterprise)?** – **[Speak with Our Sales Team Today!](https://docs.openwebui.com/enterprise)**
 >
 > Get **enhanced capabilities**, including **custom theming and branding**, **Service Level Agreement (SLA) support**, **Long-Term Support (LTS) versions**, and **more!**
@@ -107,13 +107,13 @@ This will start the Open WebUI server, which you can access at [http://localhost
 
 ### Quick Start with Docker 🐳
 
-> [!NOTE]  
+> [!NOTE]
 > Please note that for certain Docker environments, additional configurations might be needed. If you encounter any connection issues, our detailed guide on [Open WebUI Documentation](https://docs.openwebui.com/) is ready to assist you.
 
 > [!WARNING]
 > When using Docker to install Open WebUI, make sure to include the `-v open-webui:/app/backend/data` in your Docker command. This step is crucial as it ensures your database is properly mounted and prevents any loss of data.
 
-> [!TIP]  
+> [!TIP]
 > If you wish to utilize Open WebUI with Ollama included or CUDA acceleration, we recommend utilizing our official images tagged with either `:cuda` or `:ollama`. To enable CUDA, you must install the [Nvidia CUDA container toolkit](https://docs.nvidia.com/dgx/nvidia-container-runtime-upgrade/) on your Linux/WSL system.
 
 ### Installation with Default Configuration
@@ -171,6 +171,48 @@ After installation, you can access Open WebUI at [http://localhost:3000](http://
 ### Other Installation Methods
 
 We offer various installation alternatives, including non-Docker native installation methods, Docker Compose, Kustomize, and Helm. Visit our [Open WebUI Documentation](https://docs.openwebui.com/getting-started/) or join our [Discord community](https://discord.gg/5rJgQTnV4s) for comprehensive guidance.
+
+
+### Fastest Way to Run Locally with Docker (This Repo)
+
+1. From the project root, start with Docker Compose:
+
+  ```bash
+  docker compose up -d --build
+  ```
+
+2. Open the app in your browser:
+
+  [http://localhost:3001](http://localhost:3001)
+
+3. Check logs if needed:
+
+  ```bash
+  docker compose logs -f open-webui
+  ```
+
+4. Stop everything:
+
+  ```bash
+  docker compose down
+  ```
+
+Alternative with the helper script:
+
+```bash
+bash run-compose.sh
+```
+
+Or force the WebUI port explicitly:
+
+```bash
+bash run-compose.sh --webui[port=3001]
+```
+
+Notes:
+
+- This workspace is configured with default WebUI host port `3001`.
+- The first startup can take a few minutes while images build.
 
 ### Troubleshooting
 
